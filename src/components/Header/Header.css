@@ -1,0 +1,308 @@
+/* --- Original Desktop Styles --- */
+.header {
+  background-color: var(--bg-white);
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header-top {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.header-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--jio-blue);
+}
+
+.logo-icon {
+  background-color: var(--jio-red);
+  color: white;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.main-nav {
+  display: flex;
+  gap: 2rem;
+  flex: 1;
+  justify-content: left;
+}
+
+.nav-link {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 0.5rem 0;
+  position: relative;
+  transition: color 0.3s;
+}
+
+.nav-link:hover::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--jio-blue);
+}
+
+.nav-link.active::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: var(--jio-blue);
+}
+
+.header-actions {
+  display: flex;
+  gap: 1rem;
+}
+
+.profile-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-icon {
+  width: 32px;
+  height: 32px;
+  background: #e8efff; /* light blue background */
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.user-svg {
+  width: 16px;
+  height: 16px;
+  stroke: #0047ff; /* bold jio blue */
+  fill: none;
+}
+
+.icon-btn {
+  background: none;
+  padding: 0.5rem;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.3s;
+}
+
+.icon-btn:hover {
+  color: var(--jio-blue);
+}
+
+.jio-bottom-nav {
+  width: 100%;
+  background: #eef2ff;
+  padding: 12px 50px;
+  display: flex;
+  gap: 40px;
+  align-items: center;
+}
+
+.nav-item {
+  text-decoration: none;
+  color: #444;
+  font-size: 15px;
+  font-weight: 500;
+  padding-bottom: 6px;
+  border-bottom: 3px solid transparent; /* default no underline */
+  transition: 0.3s ease;
+}
+
+.nav-item.active {
+  color: #0050ff;
+  border-bottom: 3px solid #0050ff;
+}
+
+.nav-item:hover {
+  color: #0050ff;
+  border-bottom: 3px solid #0050ff;
+}
+
+/* === NEW RESPONSIVE STYLES === */
+
+/* 1. Mobile-only elements (Hidden on desktop) */
+.hamburger-btn {
+  display: none;
+  color: #000; /* Black icon like screenshot */
+}
+
+.mobile-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 320px; /* Width from screenshot */
+  max-width: 90%;
+  height: 100vh;
+  background-color: #fff;
+  z-index: 1100;
+  transform: translateX(-100%);
+  transition: transform 0.3s ease-in-out;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #eee;
+}
+
+.mobile-nav.open {
+  transform: translateX(0);
+}
+
+.mobile-nav-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.4);
+  z-index: 1050;
+}
+
+.mobile-nav-header {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #eee;
+}
+
+.close-btn {
+  color: #333;
+}
+
+.mobile-nav-content {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.mobile-nav-section {
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.mobile-nav-section:last-child {
+  border-bottom: none;
+}
+
+.mobile-nav-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  font-size: 1rem; /* 16px */
+  font-weight: 500;
+  color: #111;
+  text-decoration: none;
+  background-color: #fff;
+}
+
+.mobile-nav-link.active {
+  font-weight: 700;
+  color: #0050ff;
+}
+
+.mobile-nav-link .plus-minus {
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: #0050ff;
+}
+
+.mobile-sub-nav {
+  background-color: #f7f7f7; /* Light background for sub-items */
+  padding-left: 1.5rem; /* Indent sub-items */
+  border-top: 1px solid #eee;
+}
+
+.mobile-sub-link {
+  display: block;
+  padding: 0.85rem 1.5rem;
+  color: #444;
+  text-decoration: none;
+  font-size: 0.9rem;
+  border-top: 1px solid #f0f0f0;
+}
+
+.mobile-sub-link:first-child {
+  border-top: none;
+}
+
+.mobile-sub-link:hover {
+  color: #0050ff;
+}
+
+/* 2. Media Query (The user's requirement) */
+@media (max-width: 980px) {
+  /* Hide desktop navigation */
+  .main-nav,
+  .jio-bottom-nav {
+    display: none;
+  }
+
+  /* Show hamburger button */
+  .hamburger-btn {
+    display: flex;
+  }
+
+  /* Adjust header layout */
+  .header-container {
+    padding: 0 1rem;
+    gap: 1rem; /* Add some gap */
+  }
+
+  /* Ensure logo is not first */
+  .logo {
+    order: 0; /* (Default) Will appear after hamburger */
+  }
+
+  .header-actions {
+    margin-left: auto; /* Push actions to the right */
+  }
+}
+
+/* 3. Original (but modified) 768px query for smaller tweaks */
+@media (max-width: 768px) {
+  .header-container {
+    padding: 0 1rem;
+    gap: 0.5rem;
+  }
+
+  .logo img {
+    height: 32px; /* Slightly smaller logo on mobile */
+  }
+}
+
+/* 4. Original 480px query */
+@media (max-width: 480px) {
+  .logo img {
+    height: 30px;
+  }
+}
